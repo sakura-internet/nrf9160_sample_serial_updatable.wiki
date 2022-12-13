@@ -16,7 +16,18 @@ git clone https://github.com/sakura-internet/nrf9160_sample_serial_updatable.git
 
 ### ビルド
 
+サンプルプログラムのプロジェクトディレクトリへ移動しwest buildコマンドでビルドを実行します。
+
+※ターゲットボードにSCM-LTEM1NRFを指定する場合
 ```
+cd nrf9160_sample_serial_updatable
 west build -b scm-ltem1nrf_nrf9160_ns
 ```
 
+### 書き込み
+
+J-Linkとターゲットボードを接続した状態でwest flashコマンドで書き込みを実行します。
+
+```
+west flash
+```
