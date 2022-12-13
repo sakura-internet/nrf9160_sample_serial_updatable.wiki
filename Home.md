@@ -1,12 +1,10 @@
-Welcome to the nrf9160_sample_serial_updatable wiki!
+# Serial updatable sample for nRF9160
+
+
 
 ## Getting started
 
-### nRF Connect SDKのインストール
-
-本サンプルではnRF Connect SDK v2.1.1を使用しています。
-
-Nordic社のWEBサイトよりnRF Conect SDKをダウンロードし、v2.1.1をインストールします。
+nRF Connect SDK v2.1.1のインストールが済んでいない場合は[開発環境の構築]を参考にインストールを行ってください。
 
 ### サンプルのソースコードを取得
 
