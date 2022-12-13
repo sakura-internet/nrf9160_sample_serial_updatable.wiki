@@ -1,28 +1,57 @@
 # Serial updatable sample for nRF9160
 
+## 概要
+本サンプルはnRF9160でnRF Connect SDKでプログラムを作成した際にシリアルポート(UART)経由でアプリケーションの更新(以降、シリアルアップデートと記載)が行えるように構成する方法の提示と、シリアルアップデート可能なアプリケーションを作成する際のテンプレートとして使用していただくことを想定しています。
 
+本サンプルは以下の2部構成となっています。
 
-## Getting started
+* シリアルアップデートを有効にしたブートローダー
+* シリアルアップデートに対応したLED明滅アプリケーション
 
-本サンプルではnRF9160のSDKであるnRF Connect SDKのv2.1.1を使用しています。
+本サンプルをテンプレートとして作成したアプリケーションはJ-Link等のデバッガを使用せずにアプリケーションの更新が可能となります。
 
-nRF Connect SDK v2.1.1のインストールが済んでいない場合は[ビルド環境の構築](ビルド環境の構築)を参考にインストールを行ってください。
+## ターゲット環境
 
-### 開発環境の起動
+### ターゲットボード
 
-nRF DesktopからTootchain Managerを起動し、`nRF Connect SDK v2.1.1`の右側のドロップダウンリストから`Open bash`を選択します。
+| ボード名 | 説明 |
+|----|----|
+| SCM-LTEM1NRF | [さくらのモノプラットフォーム開発キット DIP型LTEモジュール基板](https://iot.sakura.ad.jp/platform/service/dev-kit/) |
 
-![image](https://user-images.githubusercontent.com/13743353/207214536-8c2cd6cc-a208-42f6-938d-72be43107f55.png)
+### 開発環境
 
-### サンプルのソースコードを取得
+本サンプルではnRF9160のSDKであるnRF Connect SDKのv2.1.1を使用しています。  
+ビルド環境のインストール、ソースコードの取得、ビルド方法については[Getting Started](Getting Started)を参照してください。
+
+## シリアルアップデートの実行
+
+### 準備
+
+PCからイメージをターゲットボードに送るために[mcumgr](https://docs.zephyrproject.org/latest/services/device_mgmt/mcumgr.html)を使用します。  
+
+### 実行
+
+シリアルアップデートを受け付けるMCUbootモードで起動するためSCM-LTEM1NRFの`PIN20`(`WAKE_IN`)をGNDに接続した状態で電源を入れます。
+MCUbootモードで起動するとLED Aが点灯します。
+
+mcumgrの接続定義を作成します
 
 ```
-git clone https://github.com/sakura-internet/nrf9160_sample_serial_updatable.git
+mcumgr ....
 ```
 
-### ビルド
+mcumgr image uploadコマンドでアプリケーションのイメージファイル(app_update.bin)を送ります
 
 ```
-west build -b scm-ltem1nrf_nrf9160_ns
+mcumgr -c comX image upload ....
 ```
 
+```
+
+```
+
+アップロードが完了したら電源を再投入するかmcumgr resetコマンドでソフトウェアリセットをかけます
+
+```
+mcumgr -c comX reset
+```
