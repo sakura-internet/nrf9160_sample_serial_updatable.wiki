@@ -27,7 +27,8 @@
 
 ### 準備
 
-PCからイメージをターゲットボードに送るために[mcumgr](https://docs.zephyrproject.org/latest/services/device_mgmt/mcumgr.html)を使用します。  
+PCからイメージをターゲットボードに送るために[MCUmgr](https://docs.zephyrproject.org/latest/services/device_mgmt/mcumgr.html)を使用します。  
+MCUmgrのページの手順に従い、Go言語のビルド環境のインストールとmcumgrのビルド&インストールを行います。
 
 ### 実行
 
