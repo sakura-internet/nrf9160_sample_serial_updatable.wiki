@@ -8,6 +8,12 @@
 
 nRF Connect SDK v2.1.1のインストールが済んでいない場合は[ビルド環境の構築](ビルド環境の構築)を参考にインストールを行ってください。
 
+### 開発環境の起動
+
+nRF DesktopからTootchain Managerを起動し、`nRF Connect SDK v2.1.1`の右側のドロップダウンリストから`Open bash`を選択します。
+
+![image](https://user-images.githubusercontent.com/13743353/207214536-8c2cd6cc-a208-42f6-938d-72be43107f55.png)
+
 ### サンプルのソースコードを取得
 
 ```
