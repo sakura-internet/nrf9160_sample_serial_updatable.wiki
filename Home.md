@@ -31,23 +31,24 @@ PCからイメージをターゲットボードに送るために[mcumgr](https:
 
 ### 実行
 
-シリアルアップデートを受け付けるMCUbootモードで起動するためSCM-LTEM1NRFの`PIN20`(`WAKE_IN`)をGNDに接続した状態で電源を入れます。
+シリアルアップデートを受け付けるMCUbootモードで起動するためSCM-LTEM1NRFの`PIN20`(`WAKE_IN`)と`GND`をジャンパワイヤー等で接続した状態で電源を入れます。
 MCUbootモードで起動するとLED Aが点灯します。
+
+起動が確認できたら`PIN20`と`GND`の接続を外します。
 
 mcumgrの接続定義を作成します
 
+※ターゲットボードと接続しているシリアルポートがCOM1だった場合  
 ```
-mcumgr ....
-```
-
-mcumgr image uploadコマンドでアプリケーションのイメージファイル(app_update.bin)を送ります
-
-```
-mcumgr -c comX image upload ....
+mcumgr conn add com1 type="serial" connstring="dev=COM1,baud=115200,mtu=512"
 ```
 
-```
+本サンプルのプロジェクトのトップフォルダに移動したのち、mcumgr image uploadコマンドでアプリケーションのイメージファイル(app_update.bin)を送ります
 
+```
+cd /path/to/nrf9160_sample_serial_updatable
+mcumgr -c com1 image upload build\zephyr\app_update.bin
+ 100.79 KiB / 133.77 KiB [=================================================>----------------]  75.34% 1.12 KiB/s 00m29s
 ```
 
 アップロードが完了したら電源を再投入するかmcumgr resetコマンドでソフトウェアリセットをかけます
