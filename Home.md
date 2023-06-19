@@ -17,11 +17,10 @@
 | ボード名 | 説明 |
 |----|----|
 | SCM-LTEM1NRF | [さくらのモノプラットフォーム開発キット DIP型LTEモジュール基板](https://iot.sakura.ad.jp/platform/service/dev-kit/) |
-| nRF9160DK | [Nordic nRF9160 DK](https://www.nordicsemi.com/Products/Development-hardware/nrf9160-dk) |
 
 ### 開発環境
 
-本サンプルではnRF9160のSDKであるnRF Connect SDKのv2.1.1を使用しています。  
+本サンプルではnRF9160のSDKであるnRF Connect SDKのv2.3.0を使用しています。  
 ビルド環境のインストール、ソースコードの取得、ビルド方法については[Getting Started](Getting Started)を参照してください。
 
 ## シリアルアップデートの実行
