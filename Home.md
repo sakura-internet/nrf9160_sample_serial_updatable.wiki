@@ -50,7 +50,6 @@ MCUbootモードで起動するとインジゲーターLEDが点灯します。
 | ボード | モード端子 | インジゲーターLED |
 |---|---|---|
 | SCM-LTEM1NRF | PIN20(WAKE_IN) | LED A |
-| nRF9160DK | Button1 | LED1 |
 
 
 #### アプリケーションのイメージファイルの送信
